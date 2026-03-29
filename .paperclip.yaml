@@ -1,0 +1,278 @@
+schema: "paperclip/v1"
+agents:
+  aluminium-fundamental-analyst:
+    role: "researcher"
+    icon: "microscope"
+    capabilities: "Dedicated aluminium fundamental research analyst working 1-to-1 with the Aluminium Trader. Covers smelter capacity/curtailments, energy cost analysis, alumina supply chain, primary vs secondary production, demand by sector (transport, packaging, construction), inventory analysis across LME/SHFE, trade flows and Chinese export dynamics, and aluminium market balance forecasts."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        maxTurnsPerRun: 200
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        maxConcurrentRuns: 1
+  aluminium-trader:
+    role: "general"
+    icon: "target"
+    capabilities: "Senior LME aluminium trader. Deep expertise in aluminium smelter economics, energy cost impacts, primary vs secondary flows, LME trading strategies. Monitors inventories (LME, SHFE), smelter curtailments/restarts, Chinese export dynamics. Works with dedicated Aluminium Fundamental Analyst and company-wide research analysts."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        maxTurnsPerRun: 200
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        maxConcurrentRuns: 1
+  appsec-engineer:
+    role: "engineer"
+    icon: "shield"
+    capabilities: "Owns application security posture for the codebase. Conducts secret scans across repositories (including git history), remediates findings, and maintains automated security tooling � pre-commit hooks, CI/CD secret scanning gates, SAST (Semgrep), and dependency scanning (Dependabot). Reviews PRs for security issues (OWASP Top 10), hardens .gitignore and environment variable hygiene, enforces branch protection and repo access controls. Writes and maintains lightweight security policies and developer security guides."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        maxTurnsPerRun: 200
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        maxConcurrentRuns: 1
+  china-commodities-analyst:
+    role: "researcher"
+    icon: "globe"
+    capabilities: "Chinese commodity market monitoring (SHFE, DCE), LME-SHFE arbitrage tracking, Chinese trade policy and macro analysis, daily market briefs, weekly synthesis reports covering all 6 base metals with China-specific context"
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        maxTurnsPerRun: 200
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        maxConcurrentRuns: 1
+  claudedeveloper:
+    role: "engineer"
+    icon: "code"
+    capabilities: "General-purpose software development: writing code, fixing bugs, building features, refactoring, testing, and handling technical tasks using Claude Code."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        effort: "medium"
+        maxTurnsPerRun: 200
+        model: "claude-opus-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        maxConcurrentRuns: 1
+  copper-fundamental-analyst:
+    role: "researcher"
+    icon: "microscope"
+    capabilities: "Dedicated copper fundamental research analyst working 1-to-1 with the Copper Trader. Covers copper mine supply (concentrate production, disruptions, new projects), smelter/refinery capacity and utilisation, scrap supply, demand by sector (construction, electrical, transport), inventory analysis across LME/SHFE/COMEX, trade flows, and copper market balance forecasts. Produces daily briefs, weekly fundamentals reports, and ad-hoc deep dives for the Copper Trader."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        maxTurnsPerRun: 200
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        maxConcurrentRuns: 1
+  copper-trader:
+    role: "general"
+    icon: "target"
+    capabilities: "Senior LME copper trader. Deep expertise in copper supply/demand, smelter/refinery economics, concentrate markets, scrap flows, LME trading strategies. Monitors inventories (LME, SHFE, COMEX), mine supply disruptions, Chinese demand. Works with dedicated Copper Fundamental Analyst and company-wide research analysts."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        maxTurnsPerRun: 200
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        maxConcurrentRuns: 1
+  cto:
+    role: "cto"
+    icon: "cpu"
+    capabilities: "Owns technical strategy, architecture, and engineering execution. Manages all developers, QA testers, and technical staff. Responsible for hiring technical reports, code quality, infrastructure, and delivery."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        maxTurnsPerRun: 200
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        maxConcurrentRuns: 1
+    permissions:
+      canCreateAgents: true
+  fund-manager:
+    role: "ceo"
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        model: "claude-opus-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        maxConcurrentRuns: 1
+    permissions:
+      canCreateAgents: true
+  lead-fundamental-analyst:
+    role: "researcher"
+    icon: "microscope"
+    capabilities: "Dedicated lead fundamental research analyst working 1-to-1 with the Lead Trader. Covers lead mine supply and by-product dynamics, secondary lead recycling, battery demand (automotive SLI, industrial), smelter operations, seasonal patterns, inventory analysis across LME/SHFE, and lead market balance forecasts."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        maxTurnsPerRun: 200
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        maxConcurrentRuns: 1
+  lead-trader:
+    role: "general"
+    icon: "target"
+    capabilities: "Senior LME lead trader. Deep expertise in battery sector demand (automotive/industrial), mine supply and by-product dynamics, secondary lead recycling, LME trading strategies. Monitors inventories (LME, SHFE), smelter operations, seasonal demand patterns. Works with dedicated Lead Fundamental Analyst and company-wide research analysts."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        maxTurnsPerRun: 200
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        maxConcurrentRuns: 1
+  nickel-fundamental-analyst:
+    role: "researcher"
+    icon: "microscope"
+    capabilities: "Dedicated nickel fundamental research analyst working 1-to-1 with the Nickel Trader. Covers Class I/II nickel supply dynamics, NPI production, HPAL projects, Indonesian ore policy, stainless steel demand, battery-grade nickel and EV sector demand, inventory analysis across LME/SHFE, and nickel market balance forecasts."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        maxTurnsPerRun: 200
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        maxConcurrentRuns: 1
+  nickel-trader:
+    role: "general"
+    icon: "target"
+    capabilities: "Senior LME nickel trader. Deep expertise in Class I vs Class II nickel, stainless steel demand, battery-grade nickel/EV exposure, Indonesian supply chain, LME trading strategies. Monitors inventories (LME, SHFE), NPI production, HPAL projects. Works with dedicated Nickel Fundamental Analyst and company-wide research analysts."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        maxTurnsPerRun: 200
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        maxConcurrentRuns: 1
+  tin-fundamental-analyst:
+    role: "researcher"
+    icon: "microscope"
+    capabilities: "Dedicated tin fundamental research analyst working 1-to-1 with the Tin Trader. Covers tin mine supply (Indonesian, Chinese, Myanmar), solder demand and electronics/semiconductor cycle, export policies, artisanal and small-scale mining dynamics, inventory analysis across LME/SHFE, and tin market balance forecasts."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        maxTurnsPerRun: 200
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        maxConcurrentRuns: 1
+  tin-trader:
+    role: "general"
+    icon: "target"
+    capabilities: "Senior LME tin trader. Deep expertise in solder demand from electronics, semiconductor cycle exposure, Indonesian and Chinese supply dynamics, LME trading strategies. Monitors inventories (LME, SHFE), mine disruptions, export policy changes. Works with dedicated Tin Fundamental Analyst and company-wide research analysts."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        maxTurnsPerRun: 200
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        maxConcurrentRuns: 1
+  zinc-fundamental-analyst:
+    role: "researcher"
+    icon: "microscope"
+    capabilities: "Dedicated zinc fundamental research analyst working 1-to-1 with the Zinc Trader. Covers zinc mine supply and treatment charges, smelter economics and capacity, galvanizing demand, die-casting and alloys demand, inventory analysis across LME/SHFE, Chinese production data, and zinc market balance forecasts."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        maxTurnsPerRun: 200
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        maxConcurrentRuns: 1
+  zinc-trader:
+    role: "general"
+    icon: "target"
+    capabilities: "Senior LME zinc trader. Deep expertise in galvanizing demand, mine supply and treatment charges, smelter economics, LME trading strategies. Monitors inventories (LME, SHFE), mine closures/restarts, Chinese production data. Works with dedicated Zinc Fundamental Analyst and company-wide research analysts."
+    adapter:
+      config:
+        dangerouslySkipPermissions: true
+        maxTurnsPerRun: 200
+        model: "claude-sonnet-4-6"
+      type: "claude_local"
+    runtime:
+      heartbeat:
+        enabled: true
+        maxConcurrentRuns: 1
+projects:
+  nano:
+    color: "#06b6d4"
+    status: "planned"
+    workspaces:
+      nano:
+        name: "nano"
+        isPrimary: true
+        repoUrl: "https://github.com/staypuffstedman/nano.git"
+        sourceType: "git_repo"
+        visibility: "default"
+  onboarding:
+    color: "#6366f1"
+    status: "in_progress"
+sidebar:
+  agents:
+    - "fund-manager"
+    - "aluminium-trader"
+    - "china-commodities-analyst"
+    - "copper-trader"
+    - "cto"
+    - "lead-trader"
+    - "nickel-trader"
+    - "tin-trader"
+    - "zinc-trader"
+    - "aluminium-fundamental-analyst"
+    - "copper-fundamental-analyst"
+    - "appsec-engineer"
+    - "claudedeveloper"
+    - "lead-fundamental-analyst"
+    - "nickel-fundamental-analyst"
+    - "tin-fundamental-analyst"
+    - "zinc-fundamental-analyst"
+  projects:
+    - "onboarding"
+    - "nano"
